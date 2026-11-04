@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | MOMENTUM</title>
+</head>
+<body>
+  <header>
+    <a href="index.html">
+      <img src="images/momentum-logo.png" alt="Momentum" width="180">
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Login</a> |
+      <a href="events.html">Events</a> |
+      <a href="bookings.html">My Bookings</a>
+    </nav>
+    <hr>
+  </header>
+
+  <main>
+    <h1>Delegate login</h1>
+    <p>Log in to view events and manage your bookings.</p>
+
+    <!-- Enable the controls when PHP login validation is added. -->
+    <form aria-describedby="preview-note">
+      <p>
+        <label for="username">Username</label><br>
+        <input
+          id="username"
+          name="username"
+          type="text"
+          autocomplete="username"
+          disabled>
+      </p>
+
+      <p>
+        <label for="password">Password</label><br>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          disabled>
+      </p>
+
+      <button type="button" disabled>Log in</button>
+    </form>
+
+  </main>
+
+  <footer>
+    <hr>
+    <p>Student number: 3515350</p>
+  </footer>
+</body>
+</html>
