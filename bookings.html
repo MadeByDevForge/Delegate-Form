@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My bookings | MOMENTUM</title>
+</head>
+<body>
+  <header>
+    <a href="index.html">
+      <img src="images/momentum-logo.png" alt="Momentum" width="180">
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Login</a> |
+      <a href="events.html">Events</a> |
+      <a href="bookings.html" aria-current="page">My Bookings</a>
+    </nav>
+    <hr>
+  </header>
+
+  <main>
+    <h1>My bookings</h1>
+    <p>View your booked events and cancel a booking if your plans change.</p>
+
+    <section aria-labelledby="booking-1">
+      <h2 id="booking-1">The Future of Connectivity</h2>
+      <p>A talk about next-generation telecommunications networks.</p>
+      <p>Status: Booked</p>
+      <form aria-describedby="preview-note">
+        <input type="hidden" name="event_id" value="1">
+        <button type="button" disabled>Cancel booking</button>
+      </form>
+    </section>
+    <hr>
+
+    <section aria-labelledby="booking-3">
+      <h2 id="booking-3">Innovation in Action</h2>
+      <p>A workshop exploring AI and connected technologies.</p>
+      <p>Status: Booked</p>
+      <form aria-describedby="preview-note">
+        <input type="hidden" name="event_id" value="3">
+        <button type="button" disabled>Cancel booking</button>
+      </form>
+    </section>
+    <hr>
+
+    <p><a href="events.html">View available events</a></p>
+  </main>
+
+  <footer>
+    <hr>
+    <p>Student number: 3515350</p>
+  </footer>
+</body>
+</html>
