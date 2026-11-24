@@ -16,13 +16,13 @@ if (!isset($_SESSION["user_id"])) {
 </head>
 <body style="max-width: 900px; margin: 0 auto; padding: 24px; background: #fff; color: #263b33; font-family: Arial, sans-serif; line-height: 1.6;">
   <header style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; padding-bottom: 22px; border-bottom: 1px solid #dce5df;">
-    <a href="index.html">
+    <a href="index.php">
       <img src="images/momentum-logo.png" alt="Momentum" width="180" style="display: block; max-width: 100%; height: auto;">
     </a>
     <nav aria-label="Main navigation" style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px;">
-      <a href="index.html" style="color: #52635a; text-decoration: none;">Login</a>
-      <a href="events.html" style="color: #52635a; text-decoration: none;">Events</a>
-      <a href="bookings.html" aria-current="page" style="color: #163d2e; font-weight: bold; text-decoration: none; border-bottom: 3px solid #90d4c5;">My Bookings</a>
+      <a href="index.php" style="color: #52635a; text-decoration: none;">Login</a>
+      <a href="events.php" style="color: #52635a; text-decoration: none;">Events</a>
+      <a href="bookings.php" aria-current="page" style="color: #163d2e; font-weight: bold; text-decoration: none; border-bottom: 3px solid #90d4c5;">My Bookings</a>
     </nav>
   </header>
 
@@ -52,7 +52,7 @@ if (!isset($_SESSION["user_id"])) {
       </form>
     </section>
 
-    <p><a href="events.html" style="color: #305e4c; text-underline-offset: 4px;">View available events</a></p>
+    <p><a href="events.php" style="color: #305e4c; text-underline-offset: 4px;">View available events</a></p>
   </main>
 
   <footer style="padding-top: 18px; border-top: 1px solid #dce5df; color: #65736b; font-size: 12px;">
