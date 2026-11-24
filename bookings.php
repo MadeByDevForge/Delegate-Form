@@ -5,6 +5,26 @@ if (!isset($_SESSION["user_id"])) {
     header("Location: index.php");
     exit;
 }
+
+if (!isset($_SESSION["booking_token"])) {
+    $_SESSION["booking_token"] = bin2hex(random_bytes(32));
+}
+
+require "db.php";
+
+$user_id = $_SESSION["user_id"];
+
+$sql = "SELECT events.event_id, events.event_name, events.description
+        FROM bookings
+        INNER JOIN events ON bookings.event_id = events.event_id
+        WHERE bookings.user_id = ?
+        ORDER BY events.event_id";
+
+$stmt = mysqli_prepare($conn, $sql);
+mysqli_stmt_bind_param($stmt, "i", $user_id);
+mysqli_stmt_execute($stmt);
+
+$result = mysqli_stmt_get_result($stmt);
 ?>
 
 <!DOCTYPE html>
@@ -20,9 +40,20 @@ if (!isset($_SESSION["user_id"])) {
       <img src="images/momentum-logo.png" alt="Momentum" width="180" style="display: block; max-width: 100%; height: auto;">
     </a>
     <nav aria-label="Main navigation" style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px;">
-      <a href="index.php" style="color: #52635a; text-decoration: none;">Login</a>
       <a href="events.php" style="color: #52635a; text-decoration: none;">Events</a>
       <a href="bookings.php" aria-current="page" style="color: #163d2e; font-weight: bold; text-decoration: none; border-bottom: 3px solid #90d4c5;">My Bookings</a>
+      <form action="logout.php" method="post" style="margin: 0;">
+  <input
+    type="hidden"
+    name="token"
+    value="<?php echo $_SESSION["booking_token"]; ?>">
+
+  <button
+    type="submit"
+    style="padding: 0; border: 0; background: none; color: #52635a; font: inherit; cursor: pointer;">
+    Log out
+  </button>
+</form>
     </nav>
   </header>
 
@@ -30,27 +61,45 @@ if (!isset($_SESSION["user_id"])) {
     <h1 style="margin: 0 0 12px; color: #163d2e; font-size: 30px; line-height: 1.2;">My bookings</h1>
     <p>View your booked events and cancel a booking if your plans change.</p>
 
-    <p id="preview-note" style="color: #65736b; font-size: 12px;">HTML preview only. These are example bookings; cancellation will be enabled with PHP and MySQL.</p>
+    
 
-    <section aria-labelledby="booking-1" style="margin: 22px 0; padding: 24px; background: #f0f6f3; border: 1px solid #dce5df; border-left: 3px solid #90d4c5; border-radius: 6px;">
-      <h2 id="booking-1" style="margin: 0 0 12px; color: #163d2e; font-size: 21px; line-height: 1.3;">The Future of Connectivity</h2>
-      <p>A talk about next-generation telecommunications networks.</p>
-      <p style="color: #305e4c; font-size: 14px; font-weight: bold;">Status: Booked</p>
-      <form aria-describedby="preview-note">
-        <input type="hidden" name="event_id" value="1">
-        <button type="button" style="padding: 10px 20px; border: 0; border-radius: 4px; background: #90d4c5; color: #163d2e; font: inherit; font-size: 14px; font-weight: bold; opacity: 1;" disabled>Cancel booking</button>
-      </form>
-    </section>
+    <?php if (mysqli_num_rows($result) == 0) { ?>
+  <p>You have no bookings yet.</p>
+<?php } ?>
 
-    <section aria-labelledby="booking-3" style="margin: 22px 0; padding: 24px; background: #f0f6f3; border: 1px solid #dce5df; border-left: 3px solid #90d4c5; border-radius: 6px;">
-      <h2 id="booking-3" style="margin: 0 0 12px; color: #163d2e; font-size: 21px; line-height: 1.3;">Innovation in Action</h2>
-      <p>A workshop exploring AI and connected technologies.</p>
-      <p style="color: #305e4c; font-size: 14px; font-weight: bold;">Status: Booked</p>
-      <form aria-describedby="preview-note">
-        <input type="hidden" name="event_id" value="3">
-        <button type="button" style="padding: 10px 20px; border: 0; border-radius: 4px; background: #90d4c5; color: #163d2e; font: inherit; font-size: 14px; font-weight: bold; opacity: 1;" disabled>Cancel booking</button>
-      </form>
-    </section>
+<?php while ($event = mysqli_fetch_assoc($result)) { ?>
+
+  <section style="margin: 22px 0; padding: 24px; background: #f0f6f3; border: 1px solid #dce5df; border-left: 3px solid #90d4c5; border-radius: 6px;">
+    <h2 style="margin: 0 0 12px; color: #163d2e; font-size: 21px;">
+      <?php echo htmlspecialchars($event["event_name"]); ?>
+    </h2>
+
+    <p><?php echo htmlspecialchars($event["description"]); ?></p>
+
+    <p style="color: #305e4c; font-size: 14px; font-weight: bold;">
+      Status: Booked
+    </p>
+
+    <form action="cancel_booking.php" method="post">
+  <input
+    type="hidden"
+    name="event_id"
+    value="<?php echo $event["event_id"]; ?>">
+
+  <input
+    type="hidden"
+    name="token"
+    value="<?php echo $_SESSION["booking_token"]; ?>">
+
+  <button
+    type="submit"
+    style="padding: 10px 20px; border: 0; border-radius: 4px; background: #90d4c5; color: #163d2e; font: inherit; font-size: 14px; font-weight: bold;">
+    Cancel booking
+  </button>
+</form>
+  </section>
+
+<?php } ?>
 
     <p><a href="events.php" style="color: #305e4c; text-underline-offset: 4px;">View available events</a></p>
   </main>
